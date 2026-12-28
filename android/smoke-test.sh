@@ -3,6 +3,7 @@
 set -euo pipefail
 APK=$1; PKG=com.soonbum.shoppingsimulator; mkdir -p smoke
 sudo chmod 666 /dev/kvm || true
+export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p "$ANDROID_AVD_HOME"
 SDK=$ANDROID_HOME; BIN=$SDK/cmdline-tools/latest/bin; IMG="system-images;android-34;google_apis;x86_64"
 set +o pipefail; yes | "$BIN/sdkmanager" --install emulator platform-tools "$IMG" >/dev/null; set -o pipefail
 echo no | "$BIN/avdmanager" create avd -n t -k "$IMG" -d pixel_6 --force
