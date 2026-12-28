@@ -60,7 +60,11 @@ canvas.addEventListener('wheel', (e) => { if (g.cam.free) g.cam.dist = THREE.Mat
 function joystick() { const j = $('.joy'); if (!j) return; const i = $('i', j); let id = null; const mv = (e) => { if (e.pointerId !== id) return; const r = j.getBoundingClientRect(); let x = (e.clientX - r.left - r.width / 2) / 46, y = (e.clientY - r.top - r.height / 2) / 46; const d = Math.hypot(x, y); if (d > 1) { x /= d; y /= d; } g.joy = { x, y: -y }; i.style.transform = `translate(${x * 34}px,${y * 34}px)`; }, end = (e) => { if (e.pointerId !== id) return; id = null; g.joy = { x: 0, y: 0 }; i.style.transform = ''; }; j.onpointerdown = (e) => { id = e.pointerId; j.setPointerCapture(id); mv(e); }; j.onpointermove = mv; j.onpointerup = j.onpointercancel = end; }
 
 // ── 준비
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+const fail = (msg) => { const e = $('#load span'); if (e) e.textContent = msg; };
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) {
+  fail('이 브라우저에서는 3D 화면(WebGL)을 쓸 수 없어요. 브라우저 설정에서 하드웨어 가속을 켜거나, 최신 크롬으로 열어 주세요.'); throw e;
+}
 let ratio = Math.min(devicePixelRatio || 1, touch ? 1.5 : 1.75); renderer.setPixelRatio(ratio);
 function resize() { renderer.setSize(innerWidth, innerHeight, false); g.camera.aspect = innerWidth / innerHeight; g.camera.fov = innerWidth < innerHeight ? 62 : 52; g.camera.updateProjectionMatrix(); if (g.preview) startCam(); else g.mode?.view?.(); }
 addEventListener('resize', resize);
@@ -90,4 +94,4 @@ function frame(t) {
   // 느린 기기에서는 해상도를 조금씩 낮춥니다.
   slow = raw > .033 && raw < .5 ? slow + 1 : Math.max(0, slow - 2); if (slow > 50 && ratio > .8) { ratio = Math.max(.8, ratio - .25); renderer.setPixelRatio(ratio); resize(); slow = 0; }
 }
-setTimeout(init, 30);
+setTimeout(() => { try { init(); } catch (e) { fail('게임을 불러오지 못했어요. 새로고침해 주세요.'); throw e; } }, 30);

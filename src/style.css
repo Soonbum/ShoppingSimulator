@@ -7,7 +7,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 button:focus-visible{outline:3px solid #1467b3;outline-offset:2px}
 #c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
 #load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;gap:8px;background:var(--red);color:#fff;z-index:50}
-#load b{font-size:34px;font-weight:900;color:var(--yel)}
+#load span{max-width:min(420px,86vw);margin:auto;line-height:1.6}#load b{font-size:34px;font-weight:900;color:var(--yel)}
 #flash{position:fixed;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 140px 40px #ff0010;z-index:4}
 #flash.on{animation:fl .55s infinite alternate}@keyframes fl{from{opacity:.15}to{opacity:.95}}
 .thumb{display:block;width:52px;height:52px;background-image:var(--sprite);background-size:var(--sprite-size);flex:none}
