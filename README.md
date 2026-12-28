@@ -44,7 +44,7 @@ npm run dev      # 개발 서버
 npm run build    # dist/index.html 한 개로 묶기
 ```
 
-`main`에 올리면 GitHub Actions가 GitHub Pages로 배포합니다. 배포가 실패하면 저장소의 Settings → Pages → Source를 **GitHub Actions**로 바꾼 뒤 다시 실행하세요.
+`main`에 올리면 GitHub Actions가 GitHub Pages로 배포합니다. 처음 한 번은 저장소의 Settings → Pages → Source를 **GitHub Actions**로 바꾸고, Actions 탭에서 마지막 실행을 다시 돌려야 합니다.
 
 ## 구조
 
