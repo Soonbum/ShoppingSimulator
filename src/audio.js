@@ -11,3 +11,5 @@ export const sfx = {
 };
 export function startSiren() { if (!ac || siren) return; const o = ac.createOscillator(), l = ac.createOscillator(), lg = ac.createGain(), g = ac.createGain(); o.type = 'square'; o.frequency.value = 920; l.frequency.value = 2.6; lg.gain.value = 260; l.connect(lg).connect(o.frequency); g.gain.value = .12; o.connect(g).connect(master); o.start(); l.start(); siren = [o, l]; }
 export function stopSiren() { siren?.forEach((o) => o.stop()); siren = null; }
+// 화면을 벗어나면 소리도 멈춥니다.
+document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });

@@ -100,5 +100,12 @@ button:focus-visible{outline:3px solid #1467b3;outline-offset:2px}
  .pos{left:10px;right:10px;top:auto;bottom:max(10px,env(safe-area-inset-bottom));transform:none;width:auto;max-height:52vh}.pos ol{min-height:64px;max-height:20vh}.pos h2{padding:8px 14px}.sum{padding:8px 14px}.sum b{font-size:24px}
  .stat span{padding:6px 9px}.pay{height:160px}
 }
-@media (max-height:520px){.map{display:none}.act{bottom:158px}.joy{bottom:24px}}
+@media (max-height:520px){
+ .map{display:none}.act{bottom:134px;font-size:16px;padding:10px 20px}.joy{bottom:22px}
+ .touch .shelf{left:150px;right:14px;transform:none;max-width:none}
+ .tag{width:104px}.tag .thumb{width:44px;height:44px}.tag b{font-size:16px;padding-bottom:5px}.tag .nm{font-size:12px}
+ .basket ul{max-height:110px}#toast{top:62px}
+ .flyer{max-height:96vh}.flyer header{padding:11px 20px 9px}.flyer h1{font-size:23px}.flyer .in{padding:10px 20px 12px;gap:8px}.flyer .seg{grid-template-columns:44px 1fr;align-items:center}.flyer .role{grid-template-columns:1fr}.role>span,.flyer header p{display:none}.role div button{min-height:44px}.flyer #opt{gap:6px!important}.keys{display:none}.go{padding:10px}
+ .pos{max-height:94vh}.pos ol{min-height:52px}.pos h2,.sum{padding:7px 14px}.sum b{font-size:22px}.ctl{padding:0 12px 10px;gap:6px}.pay{height:156px}
+}
 @media (prefers-reduced-motion:reduce){#flash.on{animation:none;opacity:.6}}

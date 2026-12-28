@@ -46,6 +46,14 @@ npm run build    # dist/index.html 한 개로 묶기
 
 `main`에 올리면 GitHub Actions가 GitHub Pages로 배포합니다. 처음 한 번은 저장소의 Settings → Pages → Source를 **GitHub Actions**로 바꾸고, Actions 탭에서 마지막 실행을 다시 돌려야 합니다.
 
+## 안드로이드 앱 (APK)
+
+`main`에 올리면 Actions의 **Build APK**가 APK를 만들고, 에뮬레이터에서 켜 본 화면과 함께 실행 결과의 Artifacts에 올립니다. 게임이 앱 안에 들어 있어 인터넷 없이 실행되고, 안드로이드 8.0 이상에서 돌아갑니다.
+
+직접 만들려면 안드로이드 SDK를 설치한 뒤 `npm ci && npm run build`를 하고 `android` 폴더에서 `./gradlew assembleRelease`를 실행합니다.
+
+서명 키 `android/app/sideload.keystore`는 직접 설치용으로 저장소에 공개된 키입니다. Play 스토어에 올리거나 널리 배포할 때는 비공개 키를 새로 만들어 쓰세요.
+
 ## 구조
 
 | 파일 | 하는 일 |
@@ -57,3 +65,4 @@ npm run build    # dist/index.html 한 개로 묶기
 | `src/actors.js` | 다른 손님, 경비원, 계산대 벨트 |
 | `src/shopper.js` / `src/cashier.js` | 손님 모드 / 캐셔 모드 |
 | `src/main.js` | 시작 화면, 조작, 카메라 |
+| `android/` | 안드로이드 앱 껍데기 |

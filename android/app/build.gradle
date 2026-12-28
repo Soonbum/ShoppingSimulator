@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.soonbum.shoppingsimulator'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.soonbum.shoppingsimulator'
+        minSdk 26
+        targetSdk 34
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
+        versionName "1.0.${System.getenv('GITHUB_RUN_NUMBER') ?: '0'}"
+    }
+    // 직접 설치용 공개 키입니다. 스토어에 올릴 때는 비공개 키를 새로 만들어 바꾸세요.
+    signingConfigs {
+        sideload { storeFile file('sideload.keystore'); storePassword 'android'; keyAlias 'sideload'; keyPassword 'android' }
+    }
+    buildTypes { release { signingConfig signingConfigs.sideload } }
+    // 웹 빌드 결과(dist/index.html)를 앱 안에 넣습니다.
+    sourceSets { main.assets.srcDirs = ["$rootDir/../dist"] }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+tasks.named('preBuild') { doFirst { if (!file("$rootDir/../dist/index.html").exists()) throw new GradleException('먼저 저장소 맨 위 폴더에서 npm ci && npm run build 를 실행하세요.') } }

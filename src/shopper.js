@@ -49,7 +49,7 @@ export class ShopperMode {
     for (const s of slots) { const nx = Math.sin(s.ry), nz = Math.cos(s.ry); if ((p.x - s.pos.x) * nx + (p.z - s.pos.z) * nz < .1) continue; const d = Math.min(Math.hypot(p.x - s.pos.x, p.z - s.pos.z), Math.hypot(c.x - s.pos.x, c.z - s.pos.z) + .1); if (d < 2.15 && (!best.has(s.id) || best.get(s.id).d > d)) best.set(s.id, { s, d }); }
     this.near = [...best.values()].sort((a, b) => a.d - b.d).slice(0, 8).sort((a, b) => slots.indexOf(a.s) - slots.indexOf(b.s)).map((k) => k.s);
     const lane = LANES.find((l) => Math.abs(p.x - l.pass) < 1.3 && p.z > 5.2 && p.z < 9.4), li = LANES.indexOf(lane); this.act = null; let label = '';
-    if (lane && this.count) { if (li < 2) { label = `${li + 1}번 계산대에서 계산하기 (E)`; this.act = () => this.checkout(lane); } else label = li === 2 ? '다른 손님 계산 중이에요. 1·2번으로 가 주세요' : '쉬는 계산대예요. 1·2번으로 가 주세요'; }
+    if (lane && this.count) { if (li < 2) { label = `${li + 1}번 계산대에서 계산하기${document.body.classList.contains('touch') ? '' : ' (E)'}`; this.act = () => this.checkout(lane); } else label = li === 2 ? '다른 손님 계산 중이에요. 1·2번으로 가 주세요' : '쉬는 계산대예요. 1·2번으로 가 주세요'; }
     const k = this.near.map((s) => s.id).join() + label; if (k === this.key) return; this.key = k;
     const a = $('.act'); a.hidden = !label; a.textContent = label;
     $('.shelf').replaceChildren(...this.near.map((s, i) => { const q = byId[s.id], e = h(`<button class="tag" title="${q.name}"><span class="nm">${q.name}</span><kbd>${i + 1}</kbd>${thumb(q.id)}<small>${q.per100 ? '100g당' : q.spec}</small><b>${won(q.price)}</b></button>`); e.onclick = () => this.pick(s); return e; }));

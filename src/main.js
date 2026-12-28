@@ -7,7 +7,7 @@ import { Person } from './person.js';
 import { Shoppers, Guard } from './actors.js';
 import { ShopperMode } from './shopper.js';
 import { CashierMode } from './cashier.js';
-import { $, h, updateSays, clearSays, closeModal, modalOpen } from './ui.js';
+import { $, h, updateSays, clearSays, closeModal, modal, modalOpen } from './ui.js';
 import { unlock, setMuted, muted, startSiren, stopSiren, sfx } from './audio.js';
 
 const canvas = $('#c'), touch = matchMedia('(pointer:coarse)').matches; if (touch) document.body.classList.add('touch');
@@ -24,6 +24,13 @@ const g = window.__sim = {
   clear() { this.tasks = []; this.alarm(false); clearSays(); closeModal(); this.mode?.dispose(); this.mode = null; this.preview?.dispose(); this.preview = null; this.joy = { x: 0, y: 0 }; this.guard.reset(); for (const l of LANES.slice(0, 3)) laneScreen(l, '어서 오세요', ''); for (const k in this.staff) if (k[0] === 'c') this.staff[k].mode = 'swing'; restock(); },
   start(role) { this.clear(); unlock(); $('#start').hidden = true; $('#hud').hidden = false; this.staff.c2.group.visible = role !== 'cashier'; const { sex, age, style } = this.look; this.mode = role === 'cashier' ? new CashierMode(this) : new ShopperMode(this, { sex, age, style }); this.snap = true; sfx.chime(); canvas.focus?.(); },
   toStart() { this.clear(); $('#hud').hidden = true; $('#hud').replaceChildren(); $('#start').hidden = false; this.staff.c2.group.visible = true; this.showPreview(); startCam(); this.snap = true; },
+  // 안드로이드 뒤로 가기. 앱을 닫아도 되면 false 를 돌려줍니다.
+  back() {
+    if (!this.mode) return false;
+    if ($('#leave')) { closeModal(); $('#leave').remove(); return true; }
+    if (!modalOpen()) modal('<h2 id="leave">처음 화면으로 나갈까요?</h2><p>지금까지 한 내용은 사라져요.</p>', [{ t: '계속하기', cb: () => $('#leave')?.remove() }, { t: '나가기', p: true, cb: () => { $('#leave')?.remove(); this.toStart(); } }]);
+    return true;
+  },
   showPreview() { this.preview?.dispose(); const l = this.look; this.preview = new Person(l.role === 'cashier' ? { staff: 'cashier' } : { sex: l.sex, age: l.age, style: l.style }); this.preview.pos.set(-3.8, 0, 3.2); this.preview.heading = this.pvH ?? .25; this.scene.add(this.preview.group); },
 };
 
