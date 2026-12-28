@@ -3,10 +3,23 @@ name: Build APK
 on:
   push:
     branches: [main]
+    # 게임이나 앱이 바뀐 경우에만 돕니다. README만 고치면 새 버전을 만들지 않습니다.
+    paths:
+      - 'src/**'
+      - 'android/**'
+      - index.html
+      - package.json
+      - package-lock.json
+      - vite.config.js
+      - .github/workflows/android.yml
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: apk
+  cancel-in-progress: false
 
 jobs:
   apk:
@@ -37,3 +50,24 @@ jobs:
           path: |
             ShoppingSimulator.apk
             smoke/
+
+  # 위의 검사를 통과했을 때만 Releases에 올립니다. 버전은 앱 버전(1.0.실행번호)과 같습니다.
+  release:
+    needs: apk
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: v1.0.${{ github.run_number }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ShoppingSimulator-apk
+          path: out
+      - run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "$TAG 은(는) 이미 올라가 있습니다."; exit 0; fi
+          gh release create "$TAG" out/ShoppingSimulator.apk --target "$GITHUB_SHA" --latest --title "장보기 시뮬레이터 $TAG" \
+            --notes "안드로이드 8.0 이상에서 설치할 수 있습니다. 아래 ShoppingSimulator.apk를 받아 휴대폰에서 열고, '출처를 알 수 없는 앱' 설치를 허용하세요. 인터넷 없이 실행됩니다."

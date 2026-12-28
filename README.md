@@ -50,9 +50,7 @@ npm run build    # dist/index.html 한 개로 묶기
 
 **[최신 APK 받기](https://github.com/Soonbum/ShoppingSimulator/releases/latest/download/ShoppingSimulator.apk)**
 
-`main`에 올리면 Actions의 **Build APK**가 APK를 만들고, 에뮬레이터에서 켜 본 화면과 함께 실행 결과의 Artifacts에 올립니다. 게임이 앱 안에 들어 있어 인터넷 없이 실행되고, 안드로이드 8.0 이상에서 돌아갑니다.
-
-새 버전을 Releases에 올리려면 Actions의 **Release APK**를 손으로 실행하고, 검사를 통과한 Build APK 실행 ID와 버전 태그를 넣습니다.
+게임이나 앱 코드를 `main`에 올리면 Actions의 **Build APK**가 APK를 만들고, 에뮬레이터에서 켜 보는 검사를 통과하면 Releases에 새 버전으로 올립니다. README만 고치면 새 버전을 만들지 않습니다. 게임이 앱 안에 들어 있어 인터넷 없이 실행되고, 안드로이드 8.0 이상에서 돌아갑니다.
 
 직접 만들려면 안드로이드 SDK를 설치한 뒤 `npm ci && npm run build`를 하고 `android` 폴더에서 `./gradlew assembleRelease`를 실행합니다.
 
